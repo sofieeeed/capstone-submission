@@ -46,3 +46,5 @@ My personal website is the digital portfolio piece and can be found by going to 
 There is a full GitHub repository including **all** of my data up on the cloud. Due to the nature of the files, for the purposes of grading, I believe it is most beneficial for you all to see the rendered documents in a separate repo in instead of needing to have everything I worked with yourself. Let me know if that is an incorrect assumption, and I will send the full repo over asap.
 
 Thank you, and happy grading!
+
+test change
