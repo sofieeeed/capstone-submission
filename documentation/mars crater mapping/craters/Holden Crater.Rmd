@@ -4,11 +4,6 @@ output: html_document
 date: "2026-12-01"
 ---
 
-## Crater Info
-Coordinates:
-Radius:
-Quadrangle:
-
 ## Rasters
 Thermal Inertia
   * Min: 63.5411
