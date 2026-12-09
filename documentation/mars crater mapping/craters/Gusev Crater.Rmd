@@ -1,0 +1,34 @@
+---
+title: "Gusev Crater"
+output: html_document
+date: "2026-12-03"
+---
+
+Thermal Inertia
+  * Min: 49.5301
+  * Max: 581.742
+Elevation
+  * Min: -2888 
+  * Max: 1145
+  * Floor value: -2078
+Rel. Elev
+  * Min: -810
+  * Max: 3523
+Dust
+  * Min: 0.807402
+  * Max: 0.973465
+Slope
+  * Min: 0
+  * Max: 46.3384
+Hydration Distance (km)
+  * Min: 0
+  * Max: 108.749
+  * 3 pts within crater
+  
+
+THEMIS Tile: https://astrogeology.usgs.gov/search/map/themis_thermal_inertia_mosaic_quantitative_30s120e_100mpp
+
+Geology: https://www.sciencebase.gov/catalog/item/657a0964d34e952b2274a842
+  * 1:500,000
+  * Note - Geologic Res is not the same over all the craters!
+

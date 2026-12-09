@@ -1,0 +1,36 @@
+---
+title: "Gale Crater"
+output: html_document
+date: "2026-12-03"
+---
+
+## Crater Info
+Coordinates:
+Radius:
+Quadrangle:
+
+## Rasters
+Thermal Inertia
+  * Min: 104.702
+  * Max: 818.643
+Elevation
+  * Min: -4688
+  * Max: 1346
+  * Floor value:  -4375
+Rel. Elev
+  * Min: -313
+  * Max: 5721
+Dust
+  * Min: 0.880866
+  * Max: 0.983987
+Slope
+  * Min: 0
+  * Max: 51.425
+Hydration Distance (km)
+  * Min: 0
+  * Max: 74.0057
+  * 15 pts 500km from center (included all w/in this distance in a clip to calc Euclidean Distance)
+  
+Geology:  https://agupubs.onlinelibrary.wiley.com/doi/full/10.1002/2012JE004322 -> Georeferenced Figure 5 (Geologic Map of Gale crater), clipped to Gale_Extent.shp
+
+THEMIS Tile: https://astrogeology.usgs.gov/search/map/themis_thermal_inertia_mosaic_quantitative_30s120e_100mpp

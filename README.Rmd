@@ -1,0 +1,38 @@
+---
+title: "README"
+output:
+  pdf_document: default
+  html_document: default
+date: "2026-12-08"
+---
+
+Hello! I see you have come to grade my capstone. Before you begin, I want to extend my deepest thanks to the few of you reading this document.  I am eternally grateful to all of you for supporting me and making this project feasible.  I am so excited to share with you all the final (or not so final, more will definitely be coming in the future) product. 
+
+Within this .zip, you will find a few different folders with the items you need for grading organized for you all. Below is a guide to the organization of these folders.
+
+submission/
+├── README.Rmd                    # This file!
+├── README.pdf                    # A pdf version of this file
+├── rubric/
+│   └── rubric.pdf                # Grading guide
+├── paper/
+│   └── final_paper.pdf           # Research paper
+├── documentation/
+│   ├── earth microfossils/
+│   │   └── eda.html              # Exploratory analysis of Earth microfossil host rocks
+│   ├── mars site selection/
+│   │   └── site-selection.html   # Screening of ancient lake basins to choose study sites
+│   └── mars crater mapping/
+│       ├── workflow.html         # Shared workflow for crater-scale suitability mapping
+│       └── craters/              # Each crater has its own .html that includes its specific data sources
+│           ├── holden.html
+│           ├── jezero.html
+│           ├── gusev.html
+│           └── gale.html
+
+My personal website is the digital portfolio piece and can be found by going to <https://sofieeeed.github.io/research/>
+  - The research tab is what pertains specifically to this project, so that is what I have spent the most time on. Please keep this   in mind as you grade. The entire website is unfinished as of 12/8/2026, but the research tab is the only thing that pertains to     this project specifically.
+  
+There is a full GitHub repository including all of my data up on the cloud. Due to the nature of the files, for the purposes of grading, I believe it is most beneficial for you all to see the rendered documents I worked in instead of needing to have everything I worked with yourself.  Let me know if that is an incorrect assumption, and I will send the full repo over asap.
+
+Thank you, and happy grading!

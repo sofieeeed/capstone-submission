@@ -1,0 +1,34 @@
+---
+title: "Holden Crater"
+output: html_document
+date: "2026-12-01"
+---
+
+## Crater Info
+Coordinates:
+Radius:
+Quadrangle:
+
+## Rasters
+Thermal Inertia
+  * Min: 63.5411
+  * Max: 1845.13
+Elevation
+  * Min: -3191
+  * Max: 1375
+  * Floor value:  -2303
+Rel. Elev
+  * Min: -888
+  * Max: 3678
+Dust
+  * Min: 0.949213
+  * Max: 0.990551
+Slope
+  * Min: 0
+  * Max: 22.5709
+Hydration Distance (km)
+  * Min: 0
+  * Max: 103.781
+  * 4 within Holden Crater
+  
+Geology -> SIM_3209

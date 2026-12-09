@@ -1,0 +1,145 @@
+"0","#| label: getting-rid-of-stuff-we-dont-care-abt"
+"0","df <- df |>"
+"0","  select(occurrence_no, "
+"0","         collection_no, "
+"0","         identified_name, "
+"0","         accepted_name, "
+"0","         phylum, "
+"0","         class, "
+"0","         genus, "
+"0","         early_interval, "
+"0","         max_ma, "
+"0","         min_ma, "
+"0","         formation, "
+"0","         lithology1, "
+"0","         lithology2, "
+"0","         lithdescript, "
+"0","         environment)"
+"0","glimpse(df)"
+"1","Rows: 54,984"
+"1",""
+"1","
+"
+"1","Columns: 15"
+"1",""
+"1","
+"
+"1","$ occurrence_no   [3m[38;5;246m<dbl>[39m[23m 1182[38;5;246m, [39m1183[38;5;246m, [39m1224[38;5;246m, [39m1225[38;5;246m, [39m1226[38;5;246m, [39m1227[38;5;246m, [39m1228[38;5;246m, [39m1229[38;5;246m, [39m1230[38;5;246m, [39m1231[38;5;246m, [39m1232[38;5;246m, [39m1233[38;5;246m, [39m12…
+$ collection_no   [3m[38;5;246m<dbl>[39m[23m 177[38;5;246m, [39m177[38;5;246m, [39m181[38;5;246m, [39m181[38;5;246m, [39m181[38;5;246m, [39m181[38;5;246m, [39m181[38;5;246m, [39m181[38;5;246m, [39m181[38;5;246m, [39m182[38;5;246m, [39m182[38;5;246m, [39m182[38;5;246m, [39m182[38;5;246m, [39m182[38;5;246m, [39m182[38;5;246m,[39m…
+$ identified_name [3m[38;5;246m<chr>[39m[23m ""Kutorgina perugata""[38;5;246m, [39m""Yorkia ? wanneri""[38;5;246m, [39m""Hyolithellus sp.""[38;5;246m, [39m""Hyolithes s…
+$ accepted_name   [3m[38;5;246m<chr>[39m[23m ""Kutorgina perugata""[38;5;246m, [39m""Yorkia wanneri""[38;5;246m, [39m""Hyolithellus""[38;5;246m, [39m""Hyolithes""[38;5;246m, [39m""Obol…
+$ phylum          [3m[38;5;246m<chr>[39m[23m ""Brachiopoda""[38;5;246m, [39m""Brachiopoda""[38;5;246m, [39m""NO_PHYLUM_SPECIFIED""[38;5;246m, [39m""Hyolitha""[38;5;246m, [39m""Brachiop…
+$ class           [3m[38;5;246m<chr>[39m[23m ""Kutorginata""[38;5;246m, [39m""Kutorginata""[38;5;246m, [39m""NO_CLASS_SPECIFIED""[38;5;246m, [39m""NO_CLASS_SPECIFIED""[38;5;246m, [39m…
+$ genus           [3m[38;5;246m<chr>[39m[23m ""Kutorgina""[38;5;246m, [39m""Yorkia""[38;5;246m, [39m""Hyolithellus""[38;5;246m, [39m""Hyolithes""[38;5;246m, [39m""Obolella""[38;5;246m, [39m""Atops""[38;5;246m, [39m""…
+$ early_interval  [3m[38;5;246m<chr>[39m[23m ""Dyeran""[38;5;246m, [39m""Dyeran""[38;5;246m, [39m""Caerfai""[38;5;246m, [39m""Caerfai""[38;5;246m, [39m""Caerfai""[38;5;246m, [39m""Caerfai""[38;5;246m, [39m""Caerfai""[38;5;246m,[39m…
+$ max_ma          [3m[38;5;246m<dbl>[39m[23m 515.3[38;5;246m, [39m515.3[38;5;246m, [39m538.8[38;5;246m, [39m538.8[38;5;246m, [39m538.8[38;5;246m, [39m538.8[38;5;246m, [39m538.8[38;5;246m, [39m538.8[38;5;246m, [39m538.8[38;5;246m, [39m515.3[38;5;246m, [39m515.…
+$ min_ma          [3m[38;5;246m<dbl>[39m[23m 509.7[38;5;246m, [39m509.7[38;5;246m, [39m506.5[38;5;246m, [39m506.5[38;5;246m, [39m506.5[38;5;246m, [39m506.5[38;5;246m, [39m506.5[38;5;246m, [39m506.5[38;5;246m, [39m506.5[38;5;246m, [39m509.7[38;5;246m, [39m509.…
+$ formation       [3m[38;5;246m<chr>[39m[23m ""Poleta""[38;5;246m, [39m""Poleta""[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m""Schodack""[38;5;246m, [39m""Schodack""[38;5;246m, [39m""S…
+$ lithology1      [3m[38;5;246m<chr>[39m[23m ""\""shale\""""[38;5;246m, [39m""\""shale\""""[38;5;246m, [39m""\""shale\""""[38;5;246m, [39m""\""shale\""""[38;5;246m, [39m""\""shale\""""[38;5;246m, [39m""\""shale\…
+$ lithology2      [3m[38;5;246m<chr>[39m[23m [31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m""\""shale\""""[38;5;246m, [39m""\""shale\""""[38;5;246m, [39m""\""shale\""""[38;5;246m,[39m…
+$ lithdescript    [3m[38;5;246m<chr>[39m[23m [31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m…
+$ environment     [3m[38;5;246m<chr>[39m[23m ""offshore""[38;5;246m, [39m""offshore""[38;5;246m, [39m""marine indet.""[38;5;246m, [39m""marine indet.""[38;5;246m, [39m""marine indet.""[38;5;246m,[39m…"
+"1",""
+"1","
+"
+"0","# i am not a biologist (i know, confusing) so i had do a little bit of researching here to pick out what the some of names here meant (most of the ones i didn't know were animals, go figure). i only want single celled organisms and simple algae, namely stuff like cyanobacteria. "
+"0","unique(df$phylum)"
+"1"," [1]"
+"1"," ""Brachiopoda""        "
+"1"," ""NO_PHYLUM_SPECIFIED"""
+"1"," ""Hyolitha""           "
+"1"," ""Arthropoda""         "
+"1","
+"
+"1"," [5]"
+"1"," ""Porifera""           "
+"1"," NA                   "
+"1"," ""Mollusca""           "
+"1"," ""Problematica""       "
+"1","
+"
+"1"," [9]"
+"1"," ""Cnidaria""           "
+"1"," ""Echinodermata""      "
+"1"," ""Priapulida""         "
+"1"," ""Chordata""           "
+"1","
+"
+"1","[13]"
+"1"," ""Hemichordata""       "
+"1"," ""Cyanobacteria""      "
+"1"," ""Chlorophyta""        "
+"1"," ""Lophotrochozoa""     "
+"1","
+"
+"1","[17]"
+"1"," ""Onychophora""        "
+"1"," ""Annelida""           "
+"1"," ""Foraminifera""       "
+"1"," ""Chaetognatha""       "
+"1","
+"
+"1","[21]"
+"1"," ""Rhodophyta""         "
+"1"," ""Bryozoa""            "
+"1"," ""Platyhelminthes""    "
+"1"," ""Proarticulata""      "
+"1","
+"
+"1","[25]"
+"1"," ""Petalonamae""        "
+"1"," ""Dinozoa""            "
+"1"," ""Ctenophora""         "
+"1"," ""Uncertain""          "
+"1","
+"
+"1","[29]"
+"1"," ""Entoprocta""         "
+"1"," ""Radiolaria""         "
+"1"," ""Scalidophora""       "
+"1"," ""Tardigrada""         "
+"1","
+"
+"1","[33]"
+"1"," ""Kinorhyncha""        "
+"1"," ""Chytridiomycota""    "
+"1"," ""Pteridophyta""       "
+"1","
+"
+"0","microbial_phylums <- df |>"
+"0","  filter(phylum %in% "
+"0","           c(""Cyanobacteria"",        # photosynthetic bacteria"
+"0","             ""Chlorophyta"",          # green algae"
+"0","             ""Foraminifera"",         # single celled protists with shells"
+"0","             ""Rhodophyta"",           # red algae"
+"0","             ""Dinozoa"",              # more single celled algae basically"
+"0","             ""Radiolaria"",           # single celled protists with silica skeletons (cool, right?)"
+"0","             ""Chytridiomycota""))    # single celled fungi"
+"0","glimpse(microbial_phylums)"
+"1","Rows: 1,853"
+"1",""
+"1","
+"
+"1","Columns: 15"
+"1",""
+"1","
+"
+"1","$ occurrence_no   [3m[38;5;246m<dbl>[39m[23m 10708[38;5;246m, [39m10711[38;5;246m, [39m10713[38;5;246m, [39m10717[38;5;246m, [39m10718[38;5;246m, [39m91898[38;5;246m, [39m92719[38;5;246m, [39m101095[38;5;246m, [39m101103[38;5;246m, [39m101104[38;5;246m, [39m1…
+$ collection_no   [3m[38;5;246m<dbl>[39m[23m 614[38;5;246m, [39m614[38;5;246m, [39m614[38;5;246m, [39m614[38;5;246m, [39m614[38;5;246m, [39m6813[38;5;246m, [39m6897[38;5;246m, [39m7787[38;5;246m, [39m7790[38;5;246m, [39m7790[38;5;246m, [39m7790[38;5;246m, [39m7790[38;5;246m, [39m7790[38;5;246m, [39m7…
+$ identified_name [3m[38;5;246m<chr>[39m[23m ""Siphonophycus typicum""[38;5;246m, [39m""Ramivaginalis sp.""[38;5;246m, [39m""Leiosphaeridia sp.""[38;5;246m, [39m""Ostia…
+$ accepted_name   [3m[38;5;246m<chr>[39m[23m ""Siphonophycus typicum""[38;5;246m, [39m""Ramivaginalis""[38;5;246m, [39m""Leiosphaeridia""[38;5;246m, [39m""Ostiana""[38;5;246m, [39m""Ch…
+$ phylum          [3m[38;5;246m<chr>[39m[23m ""Cyanobacteria""[38;5;246m, [39m""Cyanobacteria""[38;5;246m, [39m""Chlorophyta""[38;5;246m, [39m""Cyanobacteria""[38;5;246m, [39m""Chlorop…
+$ class           [3m[38;5;246m<chr>[39m[23m ""Hormogoneae""[38;5;246m, [39m""Cyanophyceae""[38;5;246m, [39m""Chlorophyceae""[38;5;246m, [39m""NO_CLASS_SPECIFIED""[38;5;246m, [39m""Chu…
+$ genus           [3m[38;5;246m<chr>[39m[23m ""Siphonophycus""[38;5;246m, [39m""Ramivaginalis""[38;5;246m, [39m""Leiosphaeridia""[38;5;246m, [39m""Ostiana""[38;5;246m, [39m""Chuaria""[38;5;246m, [39m…
+$ early_interval  [3m[38;5;246m<chr>[39m[23m ""Tonian""[38;5;246m, [39m""Tonian""[38;5;246m, [39m""Tonian""[38;5;246m, [39m""Tonian""[38;5;246m, [39m""Tonian""[38;5;246m, [39m""Ediacaran""[38;5;246m, [39m""Tommotian""…
+$ max_ma          [3m[38;5;246m<dbl>[39m[23m 1000.0[38;5;246m, [39m1000.0[38;5;246m, [39m1000.0[38;5;246m, [39m1000.0[38;5;246m, [39m1000.0[38;5;246m, [39m635.0[38;5;246m, [39m525.5[38;5;246m, [39m515.3[38;5;246m, [39m525.5[38;5;246m, [39m525.5[38;5;246m,[39m…
+$ min_ma          [3m[38;5;246m<dbl>[39m[23m 720.00[38;5;246m, [39m720.00[38;5;246m, [39m720.00[38;5;246m, [39m720.00[38;5;246m, [39m720.00[38;5;246m, [39m538.80[38;5;246m, [39m516.00[38;5;246m, [39m509.70[38;5;246m, [39m516.00[38;5;246m, [39m51…
+$ formation       [3m[38;5;246m<chr>[39m[23m ""Lone Land""[38;5;246m, [39m""Lone Land""[38;5;246m, [39m""Lone Land""[38;5;246m, [39m""Lone Land""[38;5;246m, [39m""Lone Land""[38;5;246m, [39m""Dabis""[38;5;246m, [39m…
+$ lithology1      [3m[38;5;246m<chr>[39m[23m ""\""shale\""""[38;5;246m, [39m""\""shale\""""[38;5;246m, [39m""\""shale\""""[38;5;246m, [39m""\""shale\""""[38;5;246m, [39m""\""shale\""""[38;5;246m, [39m""siltston…
+$ lithology2      [3m[38;5;246m<chr>[39m[23m [31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m""\""limestone\""""[38;5;246m, [39m""\""shale\""""[38;5;246m, [39m""\""shale\""""[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m,[39m…
+$ lithdescript    [3m[38;5;246m<chr>[39m[23m [31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m[31mNA[39m[38;5;246m, [39m""formation is characterized by siltstone with interton…
+$ environment     [3m[38;5;246m<chr>[39m[23m ""marine indet.""[38;5;246m, [39m""marine indet.""[38;5;246m, [39m""marine indet.""[38;5;246m, [39m""marine indet.""[38;5;246m, [39m""marin…"
+"1",""
+"1","
+"
+"0","# now we're down to 1853 occurences <-- much easier to work with"

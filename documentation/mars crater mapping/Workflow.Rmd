@@ -1,0 +1,159 @@
+---
+title: "Crater Maps"
+output: html_document
+date: "2026-12-01"
+---
+
+## Common settings
+* Projection: Robinson_clon0_Mars_2000_Sphere 
+* Cell size: 200m (matches DEM)
+* Snap raster: to [Crater Name]_Extent 
+
+## Setup
+1. Crater center point from USGS Gazetteer of Planetary Nomenclature, Mars shapefile (https://planetarynames.wr.usgs.gov/GIS_Downloads)
+2. **Crater interior polygon:** Buffer around crater center point by the radius in km
+
+
+## THEMIS thermal inertia
+1. Download the quantitative THEMIS thermal inertia tile for the crater (Fergason et al., 2006; e.g. https://astrogeology.usgs.gov/search/map/mars-themis-derived-global-thermal-inertia-mosaic). Tile labels = lower-left corner
+2. Set 0 as NoData (mosaic gaps)
+3. Clip to [Crater]_Extent
+4. Interpretation (units: J m⁻² K⁻¹ s⁻½):
+      - Low values (< ~150) → dust / loose fines covering the surface (rock not accessible)
+      - High values (> ~350) → exposed rock or indurated sediment (sampleable)
+      ** TI shows exposure, not rock type
+      
+## DEM
+1. Clip from global DEM (Mars_HRSC_MOLA_BlendDEM_Global_200mp_v2.tif) to [Crater]_Extent
+2. Calculate slope (degrees) from clipped DEM using ArcGIS Pro Slope tool
+
+## Relative elevation
+1. Floor elevation: Zonal Statistics as Table, zone = crater interior polygon, value = DEM, statistic = **Percentile (5th)**
+    * 5th percentile instead of minimum so small craters on the floor don't set the floor value
+2. Raster Calculator: `"DEM" - (floor value)` (floor is negative, so e.g. `"Jezero_Elevation" + 2693`)
+
+## Distance to published hydrous mineral detections
+1. Select points from hydrous_sites_carter2013.csv (https://agupubs.onlinelibrary.wiley.com/doi/full/10.1029/2012je004145)
+2. Euclidean distance function, clipped to extent shp or slope raster
+    * cell size match DEM (200m)
+    * leave the barrier field empty
+    * clip to [Crater]_Extent
+    * convert to km using raster calc (`/ 1000`)
+    
+## Geology
+1. Identify detailed geologic unit map for each crater
+2. Clip to [Crater]_Extent
+3. Score each unit 1–5 (Add Field `Score`, Calculate Field). Reasoning for each unit in *Geologic Unit Preservation Scores* sheet
+    * 5 = fine-grained lacustrine/deltaic
+    * 4 = mixed sedimentary with lake material
+    * 3 = sedimentary but coarse, buried, or uncertain lake contact
+    * 2 = high-energy or uncertain origin
+    * 1 = not water-lain (impact, volcanic/ash, bedrock, aeolian)
+4. Polygon To Raster, value = `Score`, 200m
+
+## Dust cover
+1. TES Dust Cover Index (Ruff & Christensen, 2002; https://www.mars.asu.edu/~ruff/DCI/dci.html), single-band version (TES_DCI_16ppd_GCSMars2000.tif)
+    * lower values = dustier
+2. Clip Global Dust cover raster to crater extent, resample to 200m
+
+## Criteria Weights
+```{r}
+#| label: ahp-weights
+# AHP math following:  https://rpubs.com/mpetric/ahpr
+# same method as the basin site selection, now for the crater-scale suitability layers
+
+# criteria, in priority order
+criteria <- c(
+  "geology",
+  "hydration",
+  "thermal",
+  "slope",
+  "relelev",
+  "dust"
+)
+
+# Saaty's 1-9 scale: 1 = equal, 3 = moderately more important, 5 = strongly more
+# each row says how much more important that criterion is than each column
+# for me, preservation (hydration, geology) > access (slope, dust, ect)
+comparisons <- matrix(
+  c(
+    # geology  hydration  thermal  slope  relelev  dust
+         1,        2,        3,      3,      3,      5,    # geology
+       1/2,        1,        2,      2,      2,      4,    # hydration
+       1/3,      1/2,        1,      1,      1,      3,    # thermal
+       1/3,      1/2,        1,      1,      1,      3,    # slope
+       1/3,      1/2,        1,      1,      1,      2,    # relelev
+       1/5,      1/4,      1/3,    1/3,    1/2,      1     # dust
+  ),
+  nrow = 6,
+  byrow = TRUE
+)
+rownames(comparisons) <- criteria
+colnames(comparisons) <- criteria
+comparisons
+
+# check the matrix is reciprocal
+# if A vs B = 3 then B vs A has to be 1/3
+# t(1 / comparisons) flips the matrix and inverts every value, so it should match the original
+all.equal(comparisons, t(1 / comparisons))
+# TRUE = awesome
+
+# eigenvector method for deriving weight
+eig <- eigen(comparisons)
+eig
+
+lambda_max <- Re(eig$values[1])
+lambda_max
+
+principal_vector <- Re(eig$vectors[, 1])
+principal_vector
+
+weights <- principal_vector / sum(principal_vector)
+names(weights) <- criteria
+weights
+# check math done correctly
+sum(weights)       # sum = 1, yes correct
+
+# consistency check
+n <- length(criteria)
+# consistency index
+ci <- (lambda_max - n) / (n - 1)
+# random index table (saaty), pick the one for n criteria → 1.24 for 6
+RI_table <- c(0.00, 0.00, 0.58, 0.90, 1.12, 1.24, 1.32, 1.41, 1.45, 1.49)
+ri <- RI_table[n]
+# consistency ratio
+cr <- ci / ri
+round(cr, 3)  # cr < 0.10 means pairwise comparisons are consistent with each other, good to continue
+
+# results table
+# percent column is what goes in the Weight column in ArcGIS Suitability Modeler (weight by Percent)
+results <- data.frame(
+  criterion = criteria,
+  weight = round(weights, 3),
+  percent = round(weights * 100, 1)
+)
+results
+sum(results$percent)  # should be 100
+```
+
+
+## Making Suitability Map
+1. Suitability Modeler in ArcGIS Pro (Analysis tab → Suitability Modeler)
+2. Settings: scale = 1 to 10, weight by = Percent, output = [Crater]_Suit_AHP
+3. Environments: cell size and snap raster = [Crater]_Slope (check cell size is 200)
+4. Add the 6 criteria rasters (TI, Slope, RelativeElev, Hyd_Dist_Km, Geo_Units_Raster, Dust)
+5. Transform each criterion: Continuous Functions → Linear, type min/max by hand (same for every crater)
+
+| Criterion | Min | Max | Invert function? |
+|---|---|---|---|
+| Thermal inertia | 150 | 1200 | No |
+| Slope | 0 | 25 | Yes |
+| Relative elevation | 0 | 500 | Yes |
+| Hydration distance (km) | 0 | 30 | Yes |
+| Geology score | 1 | 5 | No |
+| Dust (DCI) | 0.940 | 0.962 | No |
+
+6. Enter AHP weights as percents (35.8, 22.3, 12.5, 12.5, 11.6, 5.3)
+7. Run
+    
+

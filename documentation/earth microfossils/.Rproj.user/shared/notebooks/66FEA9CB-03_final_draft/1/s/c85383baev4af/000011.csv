@@ -1,0 +1,4 @@
+"0",""
+"0","showtext_opts(dpi = 300)"
+"0","ggsave(here::here(""plots"", ""dominesey-age-by-lithology-ridgeline.png""),"
+"0","       ridgeline_chart, width = 10, height = 8, dpi = 300)"

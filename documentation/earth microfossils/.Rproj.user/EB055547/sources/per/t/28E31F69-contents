@@ -1,0 +1,85 @@
+---
+title: "Geologic Unit Scoring"
+output: html_document
+date: "2026-12-03"
+---
+
+## Introduction
+
+This document will go into depth on the scoring process of each crater's geologic units, as well as reasoning as to why units were scored in the way I chose.
+
+```{r}
+#| label: setup
+
+library(dplyr)
+library(knitr)
+library(readxl)
+
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE)
+
+```
+
+
+Each geologic unit was scored from 1 to 5 for microfossil preservation potential, based on the depositional origin given by its source map:
+
+* **5**: fine-grained lacustrine/deltaic
+* **4**: mixed sedimentary with lake material
+* **3**: sedimentary but coarse, buried, or uncertain lake contact
+* **2**: high-energy or uncertain origin
+* **1**: not water-lain (impact, volcanic/ash, bedrock, aeolian)
+
+```{r}
+#| label: load-scores
+
+scores <- read_excel("Geologic_Unit_Preservation_Scores.xlsx", sheet = "Unit Scores")
+
+crater_table <- function(crater) {
+  df <- scores %>%
+    filter(Crater == crater) %>%
+    arrange(desc(Score), Unit)
+  kable(df %>% select(Unit, `Unit name`, Score, Class, Reasoning),
+        caption = paste0(crater, " Crater geologic unit preservation scores. Source: ",
+                         unique(df$`Map source`)))
+}
+
+```
+
+## Holden Crater
+
+```{r}
+#| label: tbl-holden
+crater_table("Holden")
+```
+
+## Jezero Crater
+
+```{r}
+#| label: tbl-jezero
+crater_table("Jezero")
+```
+
+## Gale Crater
+
+```{r}
+#| label: tbl-gale
+crater_table("Gale")
+```
+
+*Note:* Gale scores follow Le Deit et al. (2013), which predates most Curiosity results. The rover later found lacustrine mudstones in units corresponding to Cf1 and lower Mount Sharp (Syu1). Scoring from current evidence would raise Cf1 to 4 and Syu1 to 5.
+
+## Gusev Crater
+
+```{r}
+#| label: tbl-gusev
+crater_table("Gusev")
+```
+
+## All units across craters
+
+```{r}
+#| label: tbl-all-units
+scores %>%
+  arrange(desc(Score), Crater, Unit) %>%
+  select(Crater, Unit, `Unit name`, Score, Class) %>%
+  kable(caption = "Geologic unit preservation scores, all study craters")
+```

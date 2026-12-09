@@ -1,0 +1,34 @@
+---
+title: "Jezero Crater"
+output: html_document
+date: "2026-12-02"
+---
+
+## Rasters
+Thermal Inertia
+  * Min: 114.41
+  * Max: 2283.57
+Elevation
+  * Min: -2816
+  * Max: -1099
+  * Floor value: -2693
+Rel. Elev
+  * Min: -123
+  * Max: 1594
+Dust
+  * Min: 0.950866
+  * Max: 0.982935
+Slope
+  * Min: 0
+  * Max: 37.3214
+Hydration Distance (km)
+  * Min: 0
+  * Max: 51.932
+  * 1 pt within crater
+  
+Geology -> 
+  * SIM_3464
+    * Not full coverage but fine scale (1:75000), so I'll use it but just keep that in mind
+    * See table for scoring
+  * Supplemented by MC13 Syrtis Major Geo map
+  

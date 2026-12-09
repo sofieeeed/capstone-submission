@@ -1,0 +1,36 @@
+location,site_name,lat_N,lon_E,elev_km,proposed,rank_end_W1,rank_end_W2,post_W2_final8,post_W3_final3
+1,Southwestern Melas basin,-9.81,283.53,-1.92,"W1, W2, W3",7,5,TRUE,FALSE
+2,East Melas Chasma (ellipse a),-12.22,290.09,-4.23,Pre-W1,24,NA,FALSE,FALSE
+2,East Melas Chasma (ellipse b),-11.47,291.48,-4.8,W1,24,NA,FALSE,FALSE
+3,Coprates Chasma,-12.6,296.1,-5,"W1, W2",20,15,FALSE,FALSE
+4,Juventae Chasma,-4.39,298.42,-3.1,W1,26,NA,FALSE,FALSE
+5,Capri Chasma,-15.23,309.5,-4.45,W1,25,NA,FALSE,FALSE
+6,Vistula Valles/Chryse,14.6,309.6,-2.6,Pre-W1,NA,NA,FALSE,FALSE
+7,Sabrina delta (Magong crater),11.99,313.4,-2.62,"W1, W2",21,20,FALSE,FALSE
+8,Hypanis delta (Xanthe Terra),11.91,314.64,-2.63,"W1, W2",17,11,FALSE,FALSE
+9,Holden crater,-26.61,325.18,-2.18,"W1, W2, W3",5,9,TRUE,FALSE
+10,Eberswalde crater,-23.77,326.49,-1.49,"W1, W2, W3",11,4,TRUE,FALSE
+11,Ladon Valles,-20.06,329.9,-2.069,"W1, W2",12,13,FALSE,FALSE
+12,Oxia Planum,17.8,336,-3.02,"W1, W2",14,19,FALSE,FALSE
+13,McLaughlin crater,21.9,337.8,-5.03,"W1, W2",6,10,FALSE,FALSE
+14,Oyama crater,23.41,340.19,-3.877,"W1, W2",10,16,FALSE,FALSE
+15,Mawrth Vallis,23.97,340.94,-2.24,"W1, W2, W3",8,8,TRUE,FALSE
+16,Kashira crater,-27.37,341.58,-0.375,"Pre-W1, W1",18,NA,FALSE,FALSE
+17,Intercrater West Arabia,19.9,343,-2.03,Pre-W1,NA,NA,FALSE,FALSE
+18,Firsoff crater,3.13,350.68,-2.743,"Pre-W1, W1",23,NA,FALSE,FALSE
+19,Farthest West Meridiani,-0.7,351.8,-1.96,Pre-W1,NA,NA,FALSE,FALSE
+20,East Margaritifer Terra,-5.64,353.87,-1.22,"W1, W2",9,14,FALSE,FALSE
+21,Meridiani Planum,-2.06,354.01,-1.3,W1,27,NA,FALSE,FALSE
+22,Northwest Hellas,-26.14,56.43,-0.7,W1,19,NA,FALSE,FALSE
+23,Leighton crater,3.0,57.5,0.31,W1,NA,NA,FALSE,FALSE
+24,Nili Patera,9.07,67.4,0.208,"Pre-W1, W1",15,18,FALSE,FALSE
+25,Nili Fossae (South),19.7,73.8,-0.41,W2,NA,12,FALSE,FALSE
+26,Nili Fossae,21.03,74.35,-0.65,"W1, W2, W3",2,6,TRUE,FALSE
+27,Nilosyrtis crater,27.97,74.73,-0.55,Pre-W1,NA,NA,FALSE,FALSE
+28,Northeast Syrtis,17.8899,77.1599,-2.04,"W1, W2, W3",1,3,TRUE,TRUE
+29,Jezero crater,18.4386,77.5031,-2.64,"W1, W2, W3",4,1,TRUE,TRUE
+30,Nili Fossae carbonate,21.7,78.8,-1.5,"W1, W2",3,7,FALSE,FALSE
+31,Hadriacus Palus,-26.919,77.971,-2.623,"W1, W2",16,21,FALSE,FALSE
+32,Gale crater,-4.5,137.4,-4.5,W1,22,NA,FALSE,FALSE
+33,Columbia Hills (Gusev crater),-14.55,175.45,-1.95,"Pre-W1, W1, W2, W3",13,2,TRUE,TRUE
+34,Eridania basin,-28.52,178.73,0.363,W2,NA,17,FALSE,FALSE
